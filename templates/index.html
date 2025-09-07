@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Timetable Generator</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</head>
+<body>
+  <h1>Generate Weekly Timetable</h1>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <ul>
+        {% for category, message in messages %}
+          <li class="{{ category }}">{{ message }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  {% endwith %}
+
+  <form method="POST">
+    <label>Number of Sections:</label>
+    <input type="number" name="sections" value="2" min="1" required><br>
+
+    <label>Number of Periods per Day:</label>
+    <input type="number" name="periods" value="6" min="1" required><br>
+
+    <label>Number of Subjects:</label>
+    <input type="number" id="num_subjects" name="num_subjects" value="2" min="1" onchange="createSubjectFields()" required><br>
+    <div id="subjects"></div>
+
+    <label>Number of Faculties:</label>
+    <input type="number" id="num_faculty" name="num_faculty" value="2" min="1" onchange="createFacultyFields()" required><br>
+    <div id="faculties"></div>
+
+    <label>Number of Classrooms:</label>
+    <input type="number" name="classrooms" value="2" min="1" required><br><br>
+
+    <button type="submit">Generate Timetable</button>
+  </form>
+</body>
+</html>
